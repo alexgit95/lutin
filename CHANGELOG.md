@@ -2,6 +2,15 @@
 
 Format basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [0.20.0] - 2026-12-29
+
+### Added
+- Archivage des listes d'achat : un bandeau propose d'archiver une liste dont tous les cadeaux (au moins un) sont remis. Le propriétaire peut archiver (règle revérifiée côté serveur) et désarchiver. Une liste archivée apparaît dans une section Archives, ses cadeaux ne peuvent plus être ajoutés, modifiés, supprimés ni changer de statut, et elle est invisible pour les lecteurs (les partages sont conservés).
+
+### Changed
+- Nouvelle colonne nullable `archivee_le` sur `liste_achat` ; le format d'export passe à la version 5, les sauvegardes des formats antérieurs ne sont plus importables.
+- `mesListes` et `listesPartagees` ne renvoient plus que les listes en cours.
+
 ## [0.19.2] - 2026-11-26
 
 ### Changed

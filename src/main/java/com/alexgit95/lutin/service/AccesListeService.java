@@ -36,7 +36,7 @@ public class AccesListeService {
         if (liste.getProprietaire().getLogin().equals(login)) {
             return new Acces(liste, true);
         }
-        if (partages.existsByListeIdAndLecteurLogin(listeId, login)) {
+        if (partages.existsByListeIdAndLecteurLogin(listeId, login) && !liste.estArchivee()) {
             return new Acces(liste, false);
         }
         throw new AccessDeniedException("Liste non accessible");

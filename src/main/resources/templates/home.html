@@ -17,6 +17,13 @@
         </li>
     </ul>
 
+    <h2 th:unless="${#lists.isEmpty(listesArchivees)}">Archives</h2>
+    <ul class="cartes">
+        <li th:each="l : ${listesArchivees}">
+            <a th:href="@{/listes/{id}(id=${l.id()})}" th:text="${l.nom()}">Liste</a>
+        </li>
+    </ul>
+
     <h2 th:unless="${#lists.isEmpty(listesPartagees)}">Partagées avec moi</h2>
     <ul class="cartes">
         <li th:each="l : ${listesPartagees}">

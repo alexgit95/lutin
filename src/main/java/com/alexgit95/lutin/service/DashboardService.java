@@ -33,19 +33,21 @@ public class DashboardService {
     private final CadeauRepository cadeaux;
     private final PersonneRepository personnes;
     private final TagRepository tags;
+    private final ListeAchatService listes;
 
     public DashboardService(AccesListeService acces, CadeauRepository cadeaux,
-                            PersonneRepository personnes, TagRepository tags) {
+                            PersonneRepository personnes, TagRepository tags, ListeAchatService listes) {
         this.acces = acces;
         this.cadeaux = cadeaux;
         this.personnes = personnes;
         this.tags = tags;
+        this.listes = listes;
     }
 
     public record Options(List<VueListe.VuePersonne> personnes, List<VueListe.VueTag> tags) {
     }
 
-    public record LotCadeaux(Long listeId, Long tagActif, boolean lecteur,
+    public record LotCadeaux(Long listeId, Long tagActif, boolean lecteur, boolean archivee,
                              List<VueCadeau> cadeaux, List<VueListe.VueGroupe> groupes,
                              int page, boolean suiteDisponible) {
     }
@@ -83,7 +85,8 @@ public class DashboardService {
             repartition, resultat.getTotalElements(), vuesTags, vues, groupes,
                 tagId, resultat.getNumber(), Math.max(resultat.getTotalPages(), 1),
                 lecteur ? null : personnes.countByListeIdAndTermineTrue(listeId),
-                lecteur ? null : personnes.countByListeId(listeId));
+                lecteur ? null : personnes.countByListeId(listeId),
+                a.liste().estArchivee(), !lecteur && !a.liste().estArchivee() && listes.peutEtreArchivee(listeId));
     }
 
     public LotCadeaux chargerLot(Long listeId, String login, Long tagId, int page) {
@@ -91,7 +94,7 @@ public class DashboardService {
         boolean lecteur = !a.proprietaire();
         Page<Cadeau> resultat = chargerPage(listeId, tagId, page, lecteur);
         List<VueCadeau> vues = resultat.getContent().stream().map(c -> VueCadeau.depuis(c, lecteur)).toList();
-        return new LotCadeaux(listeId, tagId, lecteur, vues, grouper(vues),
+        return new LotCadeaux(listeId, tagId, lecteur, a.liste().estArchivee(), vues, grouper(vues),
                 resultat.getNumber(), resultat.hasNext());
     }
 

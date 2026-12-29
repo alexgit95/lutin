@@ -22,7 +22,7 @@ import static com.alexgit95.lutin.transfert.TypeColonne.TEXTE;
 public final class Tables {
 
     public static final String FORMAT = "lutin-export";
-        public static final int VERSION = 4;
+        public static final int VERSION = 5;
 
     private static final Set<String> STATUTS = noms(Statut.values());
     private static final Set<String> TYPES_AVIS = noms(TypeAvis.values());
@@ -38,7 +38,8 @@ public final class Tables {
             table("liste_achat", "ListeAchat e", true,
                     id(),
                     texte("nom", "e.nom", true, 100),
-                    ref("proprietaire_id", "e.proprietaire.id", "utilisateur")),
+                    ref("proprietaire_id", "e.proprietaire.id", "utilisateur"),
+                    col("archivee_le", "e.archiveeLe", DATE, false)),
             table("personne", "Personne e", true,
                     id(),
                     texte("nom", "e.nom", true, 100),

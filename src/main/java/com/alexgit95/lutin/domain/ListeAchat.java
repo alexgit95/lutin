@@ -13,6 +13,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDate;
+
 @Entity
 @Table(name = "liste_achat")
 @Getter
@@ -30,6 +32,14 @@ public class ListeAchat {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "proprietaire_id", nullable = false)
     private Utilisateur proprietaire;
+
+    /** Null tant que la liste est en cours. */
+    @Column(name = "archivee_le")
+    private LocalDate archiveeLe;
+
+    public boolean estArchivee() {
+        return archiveeLe != null;
+    }
 
     public ListeAchat(String nom, Utilisateur proprietaire) {
         this.nom = nom;

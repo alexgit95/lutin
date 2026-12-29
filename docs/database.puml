@@ -17,6 +17,7 @@ entity "liste_achat" as liste_achat {
   --
   * nom : varchar(100)
   * proprietaire_id : bigint <<FK>>
+  archivee_le : date <<nul = liste en cours>>
 }
 
 entity "personne" as personne {

@@ -43,6 +43,10 @@ public interface CadeauRepository extends JpaRepository<Cadeau, Long> {
 
     long countByPersonneId(Long personneId);
 
+    long countByListeId(Long listeId);
+
+    long countByListeIdAndStatutNot(Long listeId, com.alexgit95.lutin.domain.Statut statut);
+
     List<Cadeau> findByPersonneIdAndRembourseLeIsNotNull(Long personneId);
 
     boolean existsByTiersId(Long tiersId);

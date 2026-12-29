@@ -65,6 +65,7 @@ public class CadeauService {
 
     public Cadeau creer(Long listeId, String login, CadeauCommande commande) {
         ListeAchat liste = acces.proprietaire(listeId, login);
+        listeModifiable(liste);
         Cadeau cadeau = new Cadeau();
         cadeau.setListe(liste);
         appliquer(cadeau, listeId, commande);
@@ -81,7 +82,7 @@ public class CadeauService {
     }
 
     public void modifier(Long listeId, Long cadeauId, String login, CadeauCommande commande) {
-        acces.proprietaire(listeId, login);
+        listeModifiable(acces.proprietaire(listeId, login));
         Cadeau cadeau = dansLaListe(listeId, cadeauId);
         if (cadeau.getTiersRembourseLe() != null) {
             if (!commande.pourTiers() || !cadeau.getTiers().getId().equals(commande.tiersId())) {
@@ -144,7 +145,7 @@ public class CadeauService {
     }
 
     public void changerStatut(Long listeId, Long cadeauId, String login, Statut statut) {
-        acces.proprietaire(listeId, login);
+        listeModifiable(acces.proprietaire(listeId, login));
         if (statut == null) {
             throw new RequeteInvalideException("Statut invalide");
         }
@@ -159,7 +160,7 @@ public class CadeauService {
     }
 
     public void supprimer(Long listeId, Long cadeauId, String login) {
-        acces.proprietaire(listeId, login);
+        listeModifiable(acces.proprietaire(listeId, login));
         Cadeau cadeau = dansLaListe(listeId, cadeauId);
         if (cadeau.getTiersRembourseLe() != null) {
             refuserModificationTiersRegle();
@@ -168,6 +169,12 @@ public class CadeauService {
             signalerVirementEnTrop(cadeau);
         }
         cadeaux.delete(cadeau);
+    }
+
+    private static void listeModifiable(ListeAchat liste) {
+        if (liste.estArchivee()) {
+            throw new RequeteInvalideException("Cette liste est archivée : ses cadeaux ne sont plus modifiables");
+        }
     }
 
     // La date est effacée et l'alerte garde le montant déjà viré, que le propriétaire ferme lui-même.

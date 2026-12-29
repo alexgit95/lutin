@@ -1,6 +1,7 @@
 package com.alexgit95.lutin.service;
 
 import com.alexgit95.lutin.domain.ListeAchat;
+import com.alexgit95.lutin.domain.Statut;
 import com.alexgit95.lutin.domain.Utilisateur;
 import com.alexgit95.lutin.repository.AlerteRemboursementRepository;
 import com.alexgit95.lutin.repository.CadeauRepository;
@@ -29,11 +30,12 @@ public class ListeAchatService {
     private final TagRepository tags;
     private final AccesListeService acces;
     private final AlerteRemboursementRepository alertes;
+    private final DateDuJour dateDuJour;
 
     public ListeAchatService(ListeAchatRepository listes, UtilisateurRepository utilisateurs,
                              PartageRepository partages, CadeauRepository cadeaux,
                              PersonneRepository personnes, TagRepository tags, AccesListeService acces,
-                             AlerteRemboursementRepository alertes) {
+                             AlerteRemboursementRepository alertes, DateDuJour dateDuJour) {
         this.listes = listes;
         this.utilisateurs = utilisateurs;
         this.partages = partages;
@@ -42,17 +44,24 @@ public class ListeAchatService {
         this.tags = tags;
         this.acces = acces;
         this.alertes = alertes;
+        this.dateDuJour = dateDuJour;
     }
 
     @Transactional(readOnly = true)
     public List<ListeResume> mesListes(String login) {
-        return listes.findByProprietaireLoginOrderByNom(login).stream()
+        return listes.findByProprietaireLoginAndArchiveeLeIsNullOrderByNom(login).stream()
+                .map(l -> new ListeResume(l.getId(), l.getNom(), login)).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<ListeResume> mesListesArchivees(String login) {
+        return listes.findByProprietaireLoginAndArchiveeLeIsNotNullOrderByNom(login).stream()
                 .map(l -> new ListeResume(l.getId(), l.getNom(), login)).toList();
     }
 
     @Transactional(readOnly = true)
     public List<ListeResume> listesPartagees(String login) {
-        return partages.findByLecteurLoginOrderByListeNom(login).stream()
+        return partages.findByLecteurLoginAndListeArchiveeLeIsNullOrderByListeNom(login).stream()
                 .map(p -> new ListeResume(p.getListe().getId(), p.getListe().getNom(),
                         p.getListe().getProprietaire().getLogin())).toList();
     }
@@ -80,6 +89,29 @@ public class ListeAchatService {
         tags.deleteByListeId(listeId);
         personnes.deleteByListeId(listeId);
         listes.delete(liste);
+    }
+
+    /** Au moins un cadeau et tous remis. */
+    @Transactional(readOnly = true)
+    public boolean peutEtreArchivee(Long listeId) {
+        return cadeaux.countByListeId(listeId) > 0
+                && cadeaux.countByListeIdAndStatutNot(listeId, Statut.REMIS) == 0;
+    }
+
+    public void archiver(Long listeId, String login) {
+        ListeAchat liste = acces.proprietaire(listeId, login);
+        if (liste.estArchivee()) {
+            return;
+        }
+        if (!peutEtreArchivee(listeId)) {
+            throw new RequeteInvalideException(
+                    "Une liste ne peut être archivée que si elle contient des cadeaux et qu'ils sont tous remis");
+        }
+        liste.setArchiveeLe(dateDuJour.aujourdhui());
+    }
+
+    public void desarchiver(Long listeId, String login) {
+        acces.proprietaire(listeId, login).setArchiveeLe(null);
     }
 
     private String nomValide(String nom) {

@@ -10,7 +10,8 @@ public record VueListe(Long id, String nom, String proprietaire, boolean lecteur
                        BigDecimal budgetGlobal, BigDecimal debourse, BigDecimal resteAPayer,
                        Map<Statut, Long> repartition, long totalCadeaux,
                        List<VueTag> tags, List<VueCadeau> cadeaux, List<VueGroupe> groupes,
-                       Long tagActif, int page, int totalPages, Long personnesTerminees, Long totalPersonnes) {
+                       Long tagActif, int page, int totalPages, Long personnesTerminees, Long totalPersonnes,
+                       boolean archivee, boolean archivable) {
 
     public record VuePersonne(Long id, String nom, BigDecimal budget) {
     }

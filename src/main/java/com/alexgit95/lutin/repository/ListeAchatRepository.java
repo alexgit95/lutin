@@ -11,6 +11,10 @@ public interface ListeAchatRepository extends JpaRepository<ListeAchat, Long> {
 
     List<ListeAchat> findByProprietaireLoginOrderByNom(String login);
 
+    List<ListeAchat> findByProprietaireLoginAndArchiveeLeIsNullOrderByNom(String login);
+
+    List<ListeAchat> findByProprietaireLoginAndArchiveeLeIsNotNullOrderByNom(String login);
+
     @EntityGraph(attributePaths = "proprietaire")
     Optional<ListeAchat> findWithProprietaireById(Long id);
 }

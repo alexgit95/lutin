@@ -91,7 +91,7 @@ class TransfertTest extends BaseTransfertTest {
     void lExportContientToutesLesTablesDansLOrdreAvecUnEnteteVersionne() {
         String json = stable(exporter());
 
-        assertThat(json).startsWith("{\"format\":\"lutin-export\",\"version\":4,\"mode\":\"local\"")
+        assertThat(json).startsWith("{\"format\":\"lutin-export\",\"version\":5,\"mode\":\"local\"")
                 .contains("\"versionApplication\":\"").contains("\"exporteLe\":\"\"");
         int position = json.indexOf("\"tables\":{");
         for (TableTransfert table : Tables.TOUTES) {
@@ -224,7 +224,7 @@ class TransfertTest extends BaseTransfertTest {
     void unFichierDUneAutreVersionOuUnAutreFormatOuUnAutreModeEstRefuse() {
         String json = stable(exporter());
 
-        refuse(remplacerLePremier(json, "\"version\":4", "\"version\":3"), "Version de format incompatible");
+        refuse(remplacerLePremier(json, "\"version\":5", "\"version\":3"), "Version de format incompatible");
         refuse(remplacerLePremier(json, "\"format\":\"lutin-export\"", "\"format\":\"autre\""), "pas un export Lutin");
         refuse(remplacerLePremier(json, "\"mode\":\"local\"", "\"mode\":\"cloudflare\""), "mode");
     }
