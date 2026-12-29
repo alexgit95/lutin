@@ -12,7 +12,7 @@
         <div class="defilement">
             <table>
                 <thead>
-                <tr><th>Cadeau</th><th>Prix</th><th>Tags</th><th>Statut</th><th th:unless="${lot.lecteur()}"></th></tr>
+                <tr><th>Cadeau</th><th>Prix</th><th>Tags</th><th>Statut</th><th th:unless="${lot.lecteur() or lot.archivee()}"></th></tr>
                 </thead>
                 <tbody>
                 <th:block th:each="cadeau : ${groupe.cadeaux()}">
@@ -46,8 +46,8 @@
             <td class="cadeau-prix" data-label="Prix"><span th:replace="~{fragments :: montant(${cadeau.prix()})}"></span></td>
             <td class="cadeau-tags" th:classappend="${#lists.isEmpty(cadeau.tags())} ? ' sans-tags'" data-label="Tags"><span class="tag" th:each="t : ${cadeau.tags()}" th:text="${t}">tag</span></td>
             <td class="cadeau-statut" data-label="Statut">
-                <span th:if="${lot.lecteur()}" th:class="'pastille st-' + ${cadeau.statut()}" th:text="${cadeau.statut().libelle}">Statut</span>
-                <form th:unless="${lot.lecteur()}" class="statut-form"
+                <span th:if="${lot.lecteur() or lot.archivee()}" th:class="'pastille st-' + ${cadeau.statut()}" th:text="${cadeau.statut().libelle}">Statut</span>
+                <form th:unless="${lot.lecteur() or lot.archivee()}" class="statut-form"
                       th:action="@{/listes/{id}/cadeaux/{cid}/statut(id=${lot.listeId()},cid=${cadeau.id()})}" method="post"
                       th:hx-post="@{/listes/{id}/cadeaux/{cid}/statut(id=${lot.listeId()},cid=${cadeau.id()})}"
                       th:attr="hx-target='#cadeau-' + ${cadeau.id()}"
@@ -61,7 +61,7 @@
                 </form>
             </td>
         </th:block>
-        <td th:unless="${lot.lecteur()}" class="mini">
+        <td th:unless="${lot.lecteur() or lot.archivee()}" class="mini">
             <details class="menu-actions">
                 <summary th:attr="aria-label='Actions pour ' + ${cadeau.nom()}" title="Actions">&#8943;</summary>
                 <div class="menu-liste">

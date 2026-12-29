@@ -32,6 +32,7 @@ public class HomeController {
     @GetMapping("/listes")
     public String mesListes(Principal principal, Model model) {
         model.addAttribute("mesListes", listes.mesListes(principal.getName()));
+        model.addAttribute("listesArchivees", listes.mesListesArchivees(principal.getName()));
         model.addAttribute("listesPartagees", listes.listesPartagees(principal.getName()));
         return "home";
     }

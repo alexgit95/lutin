@@ -90,6 +90,14 @@ Une barre fixée en bas de l'écran affiche le nombre de cadeaux par statut (À 
 
 Quand le propriétaire change le statut d'un cadeau, seule sa ligne et la barre sont mises à jour, sans recharger la liste ni perdre la position de défilement. Un jeton portant le nom du cadeau rejoint alors l'étape cible et les deux compteurs concernés s'animent. Avec la préférence système « réduire les animations », les compteurs changent sans mouvement.
 
+### Archivage des listes
+Quand une liste contient au moins un cadeau et que tous sont **Remis**, un bandeau propose au propriétaire de l'**archiver** (le serveur revérifie la règle). Une liste archivée :
+- est en **lecture seule** pour ses cadeaux : ajout, modification, suppression et changement de statut sont refusés (le renommage, les personnes, les tags et le partage restent possibles) ;
+- apparaît dans la section **Archives** de la page des listes, séparée des listes en cours ;
+- devient **invisible pour les lecteurs** (absente de « Partagées avec moi », accès refusé) ; les partages sont conservés et reviennent au désarchivage ;
+- peut être **désarchivée** par le propriétaire depuis son bandeau.
+Les actions de remboursement ne sont pas bloquées par l'archivage.
+
 ### Partage en lecture seule
 Le lecteur voit le dashboard complet de la liste partagée. Toute tentative de modification est refusée (403).
 

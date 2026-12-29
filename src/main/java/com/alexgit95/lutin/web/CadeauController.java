@@ -104,7 +104,7 @@ public class CadeauController {
         }
         VueListe vue = dashboard.construire(listeId, principal.getName(), tag, page);
         model.addAttribute("vue", vue);
-        model.addAttribute("lot", new DashboardService.LotCadeaux(vue.id(), vue.tagActif(), vue.lecteur(),
+        model.addAttribute("lot", new DashboardService.LotCadeaux(vue.id(), vue.tagActif(), vue.lecteur(), vue.archivee(),
             vue.cadeaux(), vue.groupes(), vue.page(), vue.page() + 1 < vue.totalPages()));
         model.addAttribute("statuts", Statut.values());
         model.addAttribute("cadeauId", cadeauId);

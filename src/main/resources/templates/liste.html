@@ -13,9 +13,22 @@
           <span class="progression-personnes" th:unless="${vue.lecteur()}"
               th:text="${vue.personnesTerminees()} + (${vue.personnesTerminees() == 1} ? ' personne terminée / ' : ' personnes terminées / ') + ${vue.totalPersonnes()}">0 personnes terminées / 0</span>
         <span class="badge" th:if="${vue.lecteur()}">Lecture seule · liste de <b th:text="${vue.proprietaire()}">alice</b></span>
-        <div class="actions" th:unless="${vue.lecteur()}">
+        <div class="actions" th:unless="${vue.lecteur() or vue.archivee()}">
             <a class="bouton" th:href="@{/listes/{id}/cadeaux/nouveau(id=${vue.id()})}">+ Cadeau</a>
         </div>
+    </div>
+
+    <div class="bandeau" th:if="${vue.archivable()}">
+        <span>Tous les cadeaux de cette liste sont remis. Voulez-vous l'archiver ?</span>
+        <form th:action="@{/listes/{id}/archiver(id=${vue.id()})}" method="post" class="inline">
+            <button type="submit">Archiver</button>
+        </form>
+    </div>
+    <div class="bandeau" th:if="${vue.archivee()}">
+        <span>Liste archivée : les cadeaux ne sont plus modifiables.</span>
+        <form th:unless="${vue.lecteur()}" th:action="@{/listes/{id}/desarchiver(id=${vue.id()})}" method="post" class="inline">
+            <button type="submit">Désarchiver</button>
+        </form>
     </div>
 
     <section class="kpis">

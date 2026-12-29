@@ -75,7 +75,7 @@ class ApiSauvegardeWebTest {
         try {
             mvc.perform(get("/api/sauvegarde").header("Authorization", "Bearer " + cle))
                     .andExpect(status().isOk())
-                    .andExpect(content().string(containsString("\"version\":4")))
+                    .andExpect(content().string(containsString("\"version\":5")))
                     .andExpect(content().string(containsString("\"termine\":true")));
         } finally {
             personnes.deleteById(personneId);

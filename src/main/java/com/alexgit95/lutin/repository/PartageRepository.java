@@ -11,6 +11,9 @@ public interface PartageRepository extends JpaRepository<Partage, Long> {
     @EntityGraph(attributePaths = {"liste", "liste.proprietaire"})
     List<Partage> findByLecteurLoginOrderByListeNom(String lecteurLogin);
 
+    @EntityGraph(attributePaths = {"liste", "liste.proprietaire"})
+    List<Partage> findByLecteurLoginAndListeArchiveeLeIsNullOrderByListeNom(String lecteurLogin);
+
     @EntityGraph(attributePaths = "lecteur")
     List<Partage> findByListeIdOrderByLecteurLogin(Long listeId);
 
